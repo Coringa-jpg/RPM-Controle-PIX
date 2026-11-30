@@ -15,12 +15,13 @@ jobs:
           java-version: '17'
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
       - name: Compilar APK
         run: |
-          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
           gradle :app:assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk RPM-Controle-PIX-v1.0.apk
